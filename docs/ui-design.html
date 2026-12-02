@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idilsan UI Design</title>
+<style>
+  :root {
+    --navy: #1E3A5F;
+    --navy-dark: #152A47;
+    --navy-light: #2A4F7A;
+    --blue: #2563EB;
+    --orange: #F97316;
+    --orange-light: #FB923C;
+    --orange-soft: #FED7AA;
+    --bg: #E6F0FA;
+    --bg-gradient: linear-gradient(135deg, #DCE8F5 0%, #EDF4FB 100%);
+    --white: #FFFFFF;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --text-muted: #64748B;
+    --text-subtle: #94A3B8;
+    --star: #FBBF24;
+    --success: #10B981;
+    --success-soft: #D1FAE5;
+    --border: #E2E8F0;
+    --red-dot: #EF4444;
+    --shadow-sm: 0 2px 8px rgba(30, 58, 95, 0.08);
+    --shadow-md: 0 8px 24px rgba(30, 58, 95, 0.10);
+    --shadow-lg: 0 20px 50px rgba(30, 58, 95, 0.15);
+    --shadow-phone: 0 30px 80px rgba(30, 58, 95, 0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 24px;
+    position: relative;
+    overflow-x: auto;
+  }
+
+  /* Background construction silhouettes */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 10% 50%, rgba(30, 58, 95, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 90% 30%, rgba(249, 115, 22, 0.04) 0%, transparent 40%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .canvas {
+    display: flex;
+    gap: 36px;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    flex-wrap: nowrap;
+  }
+
+  /* ==========================================
+     PHONE FRAME
+     ========================================== */
+  .phone {
+    width: 340px;
+    height: 720px;
+    background: #0F1A2E;
+    border-radius: 52px;
+    padding: 10px;
+    box-shadow: var(--shadow-phone);
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    border-radius: 44px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .notch {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 32px;
+    background: #0F1A2E;
+    border-radius: 20px;
+    z-index: 10;
+  }
+
+  .status-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    z-index: 5;
+  }
+
+  .status-icons {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  /* ==========================================
+     SCREEN 1: WELCOME
+     ========================================== */
+  .screen-welcome {
+    height: 100%;
+    background: linear-gradient(180deg, #E8F1FB 0%, #DCE9F5 60%, var(--navy) 100%);
+    padding: 70px 28px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative building silhouettes */
+  .welcome-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .logo-icon-lg {
+    width: 56px;
+    height: 56px;
+  }
+
+  .brand-name {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand-tagline {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand-tagline .orange { color: var(--orange); }
+
+  .welcome-heading {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+    text-align: center;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .welcome-heading .orange { color: var(--orange); }
+
+  .welcome-subtitle {
+    font-size: 12px;
+    color: var(--navy);
+    opacity: 0.75;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .worker-container {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: 20px;
+    z-index: 2;
+  }
+
+  .worker-svg {
+    width: 240px;
+    height: 240px;
+  }
+
+  .orange-curve {
+    position: absolute;
+    bottom: 100px;
+    left: -40px;
+    right: -40px;
+    height: 80px;
+    background: var(--orange);
+    border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+    opacity: 0.85;
+    z-index: 1;
+  }
+
+  .get-started-btn {
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 17px 24px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(249, 115, 22, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .welcome-footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: white;
+    opacity: 0.9;
+    margin-top: 12px;
+    position: relative;
+    z-index: 3;
+  }
+
+  /* ==========================================
+     SCREEN 2: HOME
+     ========================================== */
+  .screen-home {
+    height: 100%;
+    background: var(--white);
+    padding-top: 46px;
+    padding-bottom: 80px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px 10px;
+  }
+
+  .menu-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+  }
+
+  .logo-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .logo-icon-sm {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo-text-sm {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: 1px;
+  }
+
+  .notif-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+    position: relative;
+  }
+
+  .notif-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    min-width: 16px;
+    height: 16px;
+    background: var(--red-dot);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border: 2px solid white;
+  }
+
+  .location-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 20px 14px;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .location-pin {
+    color: var(--orange);
+  }
+
+  .search-bar {
+    margin: 0 20px 18px;
+    background: #F1F5FA;
+    border-radius: 14px;
+    padding: 6px 6px 6px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .search-input {
+    flex: 1;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .search-action {
+    width: 42px;
+    height: 42px;
+    background: var(--navy);
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+
+  .hero-banner {
+    margin: 0 20px 20px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    border-radius: 18px;
+    padding: 18px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(30, 58, 95, 0.25);
+  }
+
+  .hero-excavator {
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.35;
+    width: 160px;
+    height: 120px;
+  }
+
+  .hero-title {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 2;
+    max-width: 65%;
+  }
+
+  .hero-title .orange {
+    color: var(--orange-light);
+  }
+
+  .hero-subtitle {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-bottom: 14px;
+    max-width: 55%;
+    position: relative;
+    z-index: 2;
+    line-height: 1.4;
+  }
+
+  .hero-cta {
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
+  }
+
+  .hero-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 5px;
+    z-index: 2;
+  }
+
+  .hero-dot {
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+  }
+
+  .hero-dot.active {
+    background: white;
+    width: 18px;
+    border-radius: 3px;
+  }
+
+  .section {
+    padding: 0 20px;
+    margin-bottom: 18px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .see-all {
+    font-size: 12px;
+    color: var(--navy);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .see-all .orange { color: var(--orange); }
+
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .cat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 6px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--orange);
+    font-size: 22px;
+  }
+
+  .cat-icon.navy { background: #EEF4FB; color: var(--navy); }
+  .cat-icon.orange { background: #FFF1E6; color: var(--orange); }
+
+  .cat-name {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 3px 9px;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 6px;
+    color: white;
+    z-index: 2;
+    letter-spacing: 0.3px;
+  }
+
+  .product-badge.hot {
+    background: var(--orange);
+  }
+
+  .product-badge.best {
+    background: var(--navy);
+  }
+
+  .product-img {
+    background: #F1F5FA;
+    aspect-ratio: 1.3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .product-info {
+    padding: 10px 12px 12px;
+  }
+
+  .product-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .product-price {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .product-rating .star {
+    color: var(--star);
+    font-size: 11px;
+  }
+
+  .add-btn {
+    width: 28px;
+    height: 28px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(30, 58, 95, 0.25);
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 10px 16px;
+    z-index: 5;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    color: var(--text-subtle);
+    font-weight: 500;
+    position: relative;
+  }
+
+  .nav-item.active {
+    color: var(--orange);
+    font-weight: 700;
+  }
+
+  .nav-icon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cart-badge {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    min-width: 16px;
+    height: 16px;
+    background: var(--red-dot);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border: 2px solid white;
+  }
+
+  /* ==========================================
+     SCREEN 3: SUPPLIERS
+     ========================================== */
+  .screen-suppliers {
+    height: 100%;
+    background: var(--white);
+    padding-top: 46px;
+    padding-bottom: 80px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .suppliers-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px 18px;
+  }
+
+  .back-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+  }
+
+  .suppliers-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+    flex: 1;
+    text-align: center;
+  }
+
+  .filter-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+  }
+
+  .suppliers-search {
+    margin: 0 20px 16px;
+    background: #F1F5FA;
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    padding: 0 20px;
+    margin-bottom: 18px;
+    overflow-x: auto;
+  }
+
+  .tab {
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--text-muted);
+    background: var(--white);
+    border: 1px solid var(--border);
+  }
+
+  .tab.active {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+  }
+
+  .suppliers-list {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .supplier-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+
+  .supplier-avatar {
+    width: 70px;
+    height: 85px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #F1F5FA 0%, #E6EEF8 100%);
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .avatar-svg {
+    width: 70px;
+    height: 85px;
+  }
+
+  .supplier-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .supplier-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .supplier-name-wrap {
+    flex: 1;
+  }
+
+  .supplier-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .verified {
+    color: var(--navy);
+    font-size: 12px;
+  }
+
+  .supplier-role {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .supplier-price {
+    text-align: right;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .supplier-price .unit {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .available-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--success-soft);
+    color: var(--success);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .supplier-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  .rating-small {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .rating-small .star {
+    color: var(--star);
+  }
+
+  .supplier-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .view-profile-btn {
+    flex: 1;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .call-btn {
+    width: 32px;
+    height: 32px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(30, 58, 95, 0.25);
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    body::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="canvas">
+
+  <!-- ==========================================
+       SCREEN 1: WELCOME
+       ========================================== -->
+  <div class="phone">
+    <div class="phone-screen">
+      <div class="notch"></div>
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M1 8h2v2H1zm3-2h2v4H4zm3-2h2v6H7zm3-2h2v8h-2zm3-2h2v10h-2z"/></svg>
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor"><path d="M7 1a11 11 0 00-7 2.5l1 1a9 9 0 0112 0l1-1A11 11 0 007 1zM7 4a6 6 0 00-4 1.5l1 1a4 4 0 016 0l1-1A6 6 0 007 4zm0 3a2 2 0 00-1.5 1L7 9l1.5-1A2 2 0 007 7z"/></svg>
+          <svg width="22" height="10" viewBox="0 0 22 10" fill="none"><rect x="0.5" y="0.5" width="19" height="9" rx="2" stroke="currentColor"/><rect x="2" y="2" width="16" height="6" rx="1" fill="currentColor"/><rect x="20" y="3" width="1.5" height="4" rx="0.5" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <div class="screen-welcome">
+        <!-- Background construction silhouette -->
+        <svg class="welcome-bg" viewBox="0 0 340 720" xmlns="http://www.w3.org/2000/svg">
+          <!-- Crane -->
+          <rect x="30" y="250" width="3" height="200" fill="#1E3A5F"/>
+          <rect x="33" y="250" width="100" height="3" fill="#1E3A5F"/>
+          <rect x="130" y="250" width="3" height="30" fill="#1E3A5F"/>
+          <!-- Building -->
+          <rect x="240" y="300" width="80" height="400" fill="#1E3A5F"/>
+          <g fill="#F1F5FA">
+            <rect x="248" y="320" width="10" height="10"/>
+            <rect x="268" y="320" width="10" height="10"/>
+            <rect x="288" y="320" width="10" height="10"/>
+            <rect x="308" y="320" width="10" height="10"/>
+            <rect x="248" y="350" width="10" height="10"/>
+            <rect x="268" y="350" width="10" height="10"/>
+            <rect x="288" y="350" width="10" height="10"/>
+            <rect x="308" y="350" width="10" height="10"/>
+            <rect x="248" y="380" width="10" height="10"/>
+            <rect x="268" y="380" width="10" height="10"/>
+            <rect x="288" y="380" width="10" height="10"/>
+            <rect x="308" y="380" width="10" height="10"/>
+          </g>
+        </svg>
+
+        <div class="logo-wrap">
+          <svg class="logo-icon-lg" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+            <!-- House/Building Logo -->
+            <path d="M28 6 L6 26 L6 50 L50 50 L50 26 Z" fill="#1E3A5F"/>
+            <path d="M28 6 L50 26 L38 26 L28 16 L18 26 L6 26 Z" fill="#F97316"/>
+            <rect x="24" y="36" width="8" height="14" fill="#F97316"/>
+            <rect x="12" y="32" width="8" height="8" fill="#FFFFFF" opacity="0.9"/>
+            <rect x="36" y="32" width="8" height="8" fill="#FFFFFF" opacity="0.9"/>
+            <path d="M22 26 L28 20 L34 26 L34 34 L22 34 Z" fill="#FFFFFF" opacity="0.2"/>
+          </svg>
+        </div>
+
+        <div class="brand-name">IDILSAN</div>
+        <div class="brand-tagline">
+          <span class="orange">Build.</span> Buy. <span class="orange">Rent.</span>
+        </div>
+
+        <div class="welcome-heading">Your Construction<br>Partner in <span class="orange">Somalia</span></div>
+        <div class="welcome-subtitle">Materials, Equipment and Rentals — All in One Place.</div>
+
+        <div class="worker-container">
+          <svg class="worker-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+            <!-- Hard hat -->
+            <path d="M 70 68 Q 70 42 120 42 Q 170 42 170 68 L 170 76 L 70 76 Z" fill="#FFFFFF"/>
+            <rect x="70" y="72" width="100" height="6" fill="#1E3A5F"/>
+            <!-- Logo on hat -->
+            <path d="M 110 54 L 120 48 L 130 54 L 130 62 L 110 62 Z" fill="#F97316"/>
+            <text x="120" y="75" font-size="6" font-weight="700" fill="#1E3A5F" text-anchor="middle">IDILSAN</text>
+            <!-- Sunglasses -->
+            <ellipse cx="105" cy="90" rx="10" ry="7" fill="#1E3A5F"/>
+            <ellipse cx="135" cy="90" rx="10" ry="7" fill="#1E3A5F"/>
+            <line x1="115" y1="90" x2="125" y2="90" stroke="#1E3A5F" stroke-width="2"/>
+            <!-- Face -->
+            <path d="M 88 85 Q 88 110 102 118 L 138 118 Q 152 110 152 85 L 152 95 Q 148 115 120 118 Q 92 115 88 95 Z" fill="#8B5A3C"/>
+            <circle cx="120" cy="100" r="30" fill="#A66B3F"/>
+            <!-- Overlay sunglasses on top -->
+            <ellipse cx="105" cy="98" rx="11" ry="8" fill="#1E3A5F"/>
+            <ellipse cx="135" cy="98" rx="11" ry="8" fill="#1E3A5F"/>
+            <line x1="116" y1="98" x2="124" y2="98" stroke="#1E3A5F" stroke-width="2"/>
+            <!-- Beard/facial hair -->
+            <path d="M 95 118 Q 120 130 145 118 L 145 125 Q 120 135 95 125 Z" fill="#3B2920"/>
+            <!-- Neck -->
+            <rect x="110" y="128" width="20" height="14" fill="#A66B3F"/>
+            <!-- Orange vest -->
+            <path d="M 70 142 L 170 142 L 180 240 L 60 240 Z" fill="#F97316"/>
+            <!-- Blue shirt underneath -->
+            <path d="M 105 142 L 135 142 L 130 160 L 120 164 L 110 160 Z" fill="#1E3A5F"/>
+            <!-- Vest straps -->
+            <rect x="92" y="142" width="4" height="60" fill="#FFFFFF"/>
+            <rect x="144" y="142" width="4" height="60" fill="#FFFFFF"/>
+            <rect x="80" y="180" width="80" height="4" fill="#FFFFFF"/>
+            <!-- Arms crossed -->
+            <ellipse cx="80" cy="190" rx="18" ry="12" fill="#F97316" transform="rotate(-20 80 190)"/>
+            <ellipse cx="160" cy="190" rx="18" ry="12" fill="#F97316" transform="rotate(20 160 190)"/>
+            <!-- Hands -->
+            <circle cx="95" cy="200" r="10" fill="#A66B3F"/>
+            <circle cx="145" cy="200" r="10" fill="#A66B3F"/>
+          </svg>
+          <div class="orange-curve"></div>
+        </div>
+
+        <button class="get-started-btn">Get Started →</button>
+        <div class="welcome-footer">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10.5 4.5-1 8-5.5 8-10.5V6l-8-4z"/></svg>
+          <span>Trusted by builders across Somalia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SCREEN 2: HOME
+       ========================================== -->
+  <div class="phone">
+    <div class="phone-screen">
+      <div class="notch"></div>
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M1 8h2v2H1zm3-2h2v4H4zm3-2h2v6H7zm3-2h2v8h-2zm3-2h2v10h-2z"/></svg>
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor"><path d="M7 1a11 11 0 00-7 2.5l1 1a9 9 0 0112 0l1-1A11 11 0 007 1z"/></svg>
+          <svg width="22" height="10" viewBox="0 0 22 10" fill="none"><rect x="0.5" y="0.5" width="19" height="9" rx="2" stroke="currentColor"/><rect x="2" y="2" width="16" height="6" rx="1" fill="currentColor"/><rect x="20" y="3" width="1.5" height="4" rx="0.5" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <div class="screen-home">
+        <div class="home-header">
+          <button class="menu-btn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17" x2="14" y2="17"/>
+            </svg>
+          </button>
+          <div class="logo-header">
+            <svg class="logo-icon-sm" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+              <path d="M28 6 L6 26 L6 50 L50 50 L50 26 Z" fill="#1E3A5F"/>
+              <path d="M28 6 L50 26 L38 26 L28 16 L18 26 L6 26 Z" fill="#F97316"/>
+              <rect x="24" y="36" width="8" height="14" fill="#F97316"/>
+              <rect x="12" y="32" width="8" height="8" fill="#FFFFFF" opacity="0.9"/>
+              <rect x="36" y="32" width="8" height="8" fill="#FFFFFF" opacity="0.9"/>
+            </svg>
+            <div class="logo-text-sm">IDILSAN</div>
+          </div>
+          <button class="notif-btn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <div class="notif-badge">2</div>
+          </button>
+        </div>
+
+        <div class="location-bar">
+          <svg class="location-pin" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1114.5 9 2.5 2.5 0 0112 11.5z"/></svg>
+          <span>Mogadishu, Somalia</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </div>
+
+        <div class="search-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <div class="search-input">Search for materials, tools...</div>
+          <div class="search-action">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
+        </div>
+
+        <div class="hero-banner">
+          <svg class="hero-excavator" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Excavator cab -->
+            <rect x="60" y="40" width="40" height="30" rx="4" fill="#F97316"/>
+            <rect x="65" y="45" width="30" height="15" fill="#2A4F7A"/>
+            <!-- Boom -->
+            <path d="M 70 55 L 130 20 L 140 25 L 85 65 Z" fill="#F97316"/>
+            <!-- Bucket -->
+            <path d="M 130 20 L 150 15 L 150 35 L 135 35 Z" fill="#F97316"/>
+            <!-- Tracks -->
+            <rect x="40" y="75" width="90" height="20" rx="10" fill="#1E3A5F"/>
+            <circle cx="55" cy="85" r="6" fill="#152A47"/>
+            <circle cx="85" cy="85" r="6" fill="#152A47"/>
+            <circle cx="115" cy="85" r="6" fill="#152A47"/>
+          </svg>
+          <div class="hero-title">Build Better<br>with <span class="orange">IDILSAN</span></div>
+          <div class="hero-subtitle">Quality materials, reliable rentals.</div>
+          <button class="hero-cta">Explore Now →</button>
+          <div class="hero-dots">
+            <div class="hero-dot active"></div>
+            <div class="hero-dot"></div>
+            <div class="hero-dot"></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <div class="section-title">Our Categories</div>
+            <div class="see-all">See all <span class="orange">→</span></div>
+          </div>
+          <div class="categories">
+            <div class="cat-card">
+              <div class="cat-icon orange">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="4" width="4" height="4"/><rect x="7" y="4" width="4" height="4"/><rect x="12" y="4" width="4" height="4"/><rect x="17" y="4" width="4" height="4"/><rect x="2" y="9" width="4" height="4"/><rect x="7" y="9" width="4" height="4"/><rect x="12" y="9" width="4" height="4"/><rect x="17" y="9" width="4" height="4"/><rect x="2" y="14" width="4" height="4"/><rect x="7" y="14" width="4" height="4"/><rect x="12" y="14" width="4" height="4"/><rect x="17" y="14" width="4" height="4"/></svg>
+              </div>
+              <div class="cat-name">Materials</div>
+            </div>
+            <div class="cat-card">
+              <div class="cat-icon orange">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 2 5 5 5 9h14c0-4-3-7-7-7zM3 10h18v2H3v-2zm2 4h14v6H5v-6z"/></svg>
+              </div>
+              <div class="cat-name">Equipment</div>
+            </div>
+            <div class="cat-card">
+              <div class="cat-icon navy">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7l-5 5 2 2-7 7-4-4 7-7 2 2 5-5zM4 4l8 8-2 2-8-8 2-2z"/></svg>
+              </div>
+              <div class="cat-name">Rentals</div>
+            </div>
+            <div class="cat-card">
+              <div class="cat-icon navy">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.5A3.5 3.5 0 108.5 12 3.5 3.5 0 0012 15.5zm7.4-2.5c.04-.3.07-.6.07-1s-.03-.7-.07-1l2.11-1.65a.5.5 0 00.12-.64l-2-3.46a.5.5 0 00-.61-.22l-2.49 1a7.3 7.3 0 00-1.73-1l-.38-2.65A.5.5 0 0014 2h-4a.5.5 0 00-.5.42l-.38 2.65a7.3 7.3 0 00-1.73 1l-2.49-1a.5.5 0 00-.61.22l-2 3.46a.5.5 0 00.12.64L4.52 11c-.04.3-.07.6-.07 1s.03.7.07 1l-2.11 1.65a.5.5 0 00-.12.64l2 3.46a.5.5 0 00.61.22l2.49-1a7.3 7.3 0 001.73 1l.38 2.65a.5.5 0 00.5.42h4a.5.5 0 00.5-.42l.38-2.65a7.3 7.3 0 001.73-1l2.49 1a.5.5 0 00.61-.22l2-3.46a.5.5 0 00-.12-.64z"/></svg>
+              </div>
+              <div class="cat-name">Suppliers</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <div class="section-title">Popular Products</div>
+            <div class="see-all">See all <span class="orange">→</span></div>
+          </div>
+          <div class="products">
+            <div class="product-card">
+              <div class="product-badge hot">Hot</div>
+              <div class="product-img">
+                <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Cement bag -->
+                  <path d="M 20 20 L 60 20 L 65 65 L 15 65 Z" fill="#D4B896"/>
+                  <path d="M 20 20 L 60 20 L 62 35 L 18 35 Z" fill="#8B7355"/>
+                  <rect x="25" y="25" width="30" height="8" fill="#5D4E37" rx="1"/>
+                  <text x="40" y="50" font-size="9" font-weight="800" fill="#1E3A5F" text-anchor="middle">CEMENT</text>
+                  <text x="40" y="60" font-size="7" font-weight="600" fill="#1E3A5F" text-anchor="middle">50 KG</text>
+                </svg>
+              </div>
+              <div class="product-info">
+                <div class="product-name">Cement 50kg</div>
+                <div class="product-price">$12.00</div>
+                <div class="product-footer">
+                  <div class="product-rating">
+                    <span class="star">★</span> 4.8 <span style="color: #94A3B8;">(1.2k)</span>
+                  </div>
+                  <button class="add-btn">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="product-badge best">Best Seller</div>
+              <div class="product-img">
+                <svg width="90" height="80" viewBox="0 0 90 80" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Steel rebar -->
+                  <g fill="#6B7280">
+                    <ellipse cx="20" cy="40" rx="6" ry="30"/>
+                    <ellipse cx="32" cy="40" rx="6" ry="30"/>
+                    <ellipse cx="44" cy="40" rx="6" ry="30"/>
+                    <ellipse cx="56" cy="40" rx="6" ry="30"/>
+                    <ellipse cx="68" cy="40" rx="6" ry="30"/>
+                  </g>
+                  <g fill="#9CA3AF">
+                    <ellipse cx="20" cy="12" rx="6" ry="4"/>
+                    <ellipse cx="32" cy="12" rx="6" ry="4"/>
+                    <ellipse cx="44" cy="12" rx="6" ry="4"/>
+                    <ellipse cx="56" cy="12" rx="6" ry="4"/>
+                    <ellipse cx="68" cy="12" rx="6" ry="4"/>
+                  </g>
+                  <g fill="#4B5563">
+                    <rect x="14" y="20" width="12" height="2" transform="rotate(-10 20 21)"/>
+                    <rect x="26" y="28" width="12" height="2" transform="rotate(10 32 29)"/>
+                    <rect x="14" y="36" width="12" height="2" transform="rotate(-10 20 37)"/>
+                    <rect x="26" y="44" width="12" height="2" transform="rotate(10 32 45)"/>
+                    <rect x="38" y="20" width="12" height="2" transform="rotate(-10 44 21)"/>
+                    <rect x="50" y="28" width="12" height="2" transform="rotate(10 56 29)"/>
+                    <rect x="62" y="36" width="12" height="2" transform="rotate(-10 68 37)"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="product-info">
+                <div class="product-name">Bir 12mm</div>
+                <div class="product-price">$8.50</div>
+                <div class="product-footer">
+                  <div class="product-rating">
+                    <span class="star">★</span> 4.7 <span style="color: #94A3B8;">(892)</span>
+                  </div>
+                  <button class="add-btn">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <div class="nav-item active">
+            <div class="nav-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            </div>
+            <div>Home</div>
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+            <div>Search</div>
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon" style="position: relative;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2 12h12l2-8H6"/><circle cx="9" cy="20" r="1.5" fill="currentColor"/><circle cx="18" cy="20" r="1.5" fill="currentColor"/></svg>
+              <div class="cart-badge">2</div>
+            </div>
+            <div>Cart</div>
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>Rentals</div>
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 016-6h4a6 6 0 016 6v2"/></svg>
+            </div>
+            <div>Profile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SCREEN 3: SUPPLIERS
+       ========================================== -->
+  <div class="phone">
+    <div class="phone-screen">
+      <div class="notch"></div>
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M1 8h2v2H1zm3-2h2v4H4zm3-2h2v6H7zm3-2h2v8h-2zm3-2h2v10h-2z"/></svg>
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor"><path d="M7 1a11 11 0 00-7 2.5l1 1a9 9 0 0112 0l1-1A11 11 0 007 1z"/></svg>
+          <svg width="22" height="10" viewBox="0 0 22 10" fill="none"><rect x="0.5" y="0.5" width="19" height="9" rx="2" stroke="currentColor"/><rect x="2" y="2" width="16" height="6" rx="1" fill="currentColor"/><rect x="20" y="3" width="1.5" height="4" rx="0.5" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <div class="screen-suppliers">
+        <div class="suppliers-header">
+          <button class="back-btn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="suppliers-title">Find Verified Suppliers</div>
+          <button class="filter-btn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="suppliers-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span>Search supplier near you...</span>
+        </div>
+
+        <div class="tabs">
+          <div class="tab active">All</div>
+          <div class="tab">Top Rated</div>
+          <div class="tab">Available</div>
+          <div class="tab">Nearby</div>
+        </div>
+
+        <div class="suppliers-list">
+          <!-- Supplier 1 -->
+          <div class="supplier-card">
+            <div class="supplier-avatar">
+              <svg class="avatar-svg" viewBox="0 0 70 85" xmlns="http://www.w3.org/2000/svg">
+                <rect width="70" height="85" fill="#DCE8F5"/>
+                <!-- Hard hat -->
+                <path d="M 20 28 Q 20 18 35 18 Q 50 18 50 28 L 50 32 L 20 32 Z" fill="#FBBF24"/>
+                <rect x="20" y="30" width="30" height="3" fill="#B45309"/>
+                <!-- Face -->
+                <circle cx="35" cy="42" r="12" fill="#8B5A3C"/>
+                <!-- Eyes -->
+                <circle cx="31" cy="40" r="1.5" fill="#1E293B"/>
+                <circle cx="39" cy="40" r="1.5" fill="#1E293B"/>
+                <!-- Smile -->
+                <path d="M 31 46 Q 35 49 39 46" stroke="#1E293B" stroke-width="1" fill="none" stroke-linecap="round"/>
+                <!-- Body -->
+                <path d="M 15 56 L 55 56 L 60 85 L 10 85 Z" fill="#F97316"/>
+                <!-- Safety vest -->
+                <rect x="30" y="56" width="10" height="29" fill="#FEF3C7"/>
+                <rect x="15" y="65" width="40" height="4" fill="#FEF3C7"/>
+              </svg>
+            </div>
+            <div class="supplier-info">
+              <div class="available-badge">Available</div>
+              <div class="supplier-top">
+                <div class="supplier-name-wrap">
+                  <div class="supplier-name">
+                    Ahmed Hassan <span class="verified">✓</span>
+                  </div>
+                  <div class="supplier-role">Cement Supplier</div>
+                </div>
+                <div class="supplier-price">$15<span class="unit">/bag</span></div>
+              </div>
+              <div class="supplier-meta">
+                <div class="rating-small">
+                  <span class="star">★</span> 4.9 (320)
+                </div>
+                <div>• Mogadishu · 2 km</div>
+              </div>
+              <div class="supplier-actions">
+                <button class="view-profile-btn">View Profile</button>
+                <button class="call-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 00-1.02.24l-2.2 2.2a15.07 15.07 0 01-6.59-6.59l2.2-2.21a1 1 0 00.24-1.01A11.36 11.36 0 018.5 4a1 1 0 00-1-1H4a1 1 0 00-1 1 17 17 0 0017 17 1 1 0 001-1v-3.5a1 1 0 00-1-1z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supplier 2 -->
+          <div class="supplier-card">
+            <div class="supplier-avatar">
+              <svg class="avatar-svg" viewBox="0 0 70 85" xmlns="http://www.w3.org/2000/svg">
+                <rect width="70" height="85" fill="#DCE8F5"/>
+                <!-- Hard hat -->
+                <path d="M 20 28 Q 20 18 35 18 Q 50 18 50 28 L 50 32 L 20 32 Z" fill="#1E3A5F"/>
+                <rect x="20" y="30" width="30" height="3" fill="#152A47"/>
+                <!-- Face -->
+                <circle cx="35" cy="42" r="12" fill="#A66B3F"/>
+                <!-- Eyes -->
+                <circle cx="31" cy="40" r="1.5" fill="#1E293B"/>
+                <circle cx="39" cy="40" r="1.5" fill="#1E293B"/>
+                <!-- Smile -->
+                <path d="M 31 46 Q 35 49 39 46" stroke="#1E293B" stroke-width="1" fill="none" stroke-linecap="round"/>
+                <!-- Body -->
+                <path d="M 15 56 L 55 56 L 60 85 L 10 85 Z" fill="#2563EB"/>
+                <!-- Safety stripes -->
+                <rect x="15" y="65" width="40" height="3" fill="#FBBF24"/>
+                <rect x="15" y="75" width="40" height="3" fill="#FBBF24"/>
+              </svg>
+            </div>
+            <div class="supplier-info">
+              <div class="available-badge">Available</div>
+              <div class="supplier-top">
+                <div class="supplier-name-wrap">
+                  <div class="supplier-name">
+                    Mohamed Ali <span class="verified">✓</span>
+                  </div>
+                  <div class="supplier-role">Steel &amp; Rebar Expert</div>
+                </div>
+                <div class="supplier-price">$14<span class="unit">/piece</span></div>
+              </div>
+              <div class="supplier-meta">
+                <div class="rating-small">
+                  <span class="star">★</span> 4.8 (198)
+                </div>
+                <div>• Mogadishu · 3 km</div>
+              </div>
+              <div class="supplier-actions">
+                <button class="view-profile-btn">View Profile</button>
+                <button class="call-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 00-1.02.24l-2.2 2.2a15.07 15.07 0 01-6.59-6.59l2.2-2.21a1 1 0 00.24-1.01A11.36 11.36 0 018.5 4a1 1 0 00-1-1H4a1 1 0 00-1 1 17 17 0 0017 17 1 1 0 001-1v-3.5a1 1 0 00-1-1z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supplier 3 -->
+          <div class="supplier-card">
+            <div class="supplier-avatar">
+              <svg class="avatar-svg" viewBox="0 0 70 85" xmlns="http://www.w3.org/2000/svg">
+                <rect width="70" height="85" fill="#DCE8F5"/>
+                <!-- Hard hat -->
+                <path d="M 20 28 Q 20 18 35 18 Q 50 18 50 28 L 50 32 L 20 32 Z" fill="#FFFFFF"/>
+                <rect x="20" y="30" width="30" height="3" fill="#F97316"/>
+                <!-- Face -->
+                <circle cx="35" cy="42" r="12" fill="#8B5A3C"/>
+                <!-- Eyes -->
+                <circle cx="31" cy="40" r="1.5" fill="#1E293B"/>
+                <circle cx="39" cy="40" r="1.5" fill="#1E293B"/>
+                <!-- Smile -->
+                <path d="M 31 46 Q 35 49 39 46" stroke="#1E293B" stroke-width="1" fill="none" stroke-linecap="round"/>
+                <!-- Beard -->
+                <path d="M 28 46 Q 35 52 42 46 L 42 50 Q 35 55 28 50 Z" fill="#3B2920"/>
+                <!-- Body -->
+                <path d="M 15 56 L 55 56 L 60 85 L 10 85 Z" fill="#FBBF24"/>
+                <!-- Safety stripes -->
+                <rect x="30" y="56" width="10" height="29" fill="#F97316"/>
+              </svg>
+            </div>
+            <div class="supplier-info">
+              <div class="available-badge">Available</div>
+              <div class="supplier-top">
+                <div class="supplier-name-wrap">
+                  <div class="supplier-name">
+                    Samir Yusuf <span class="verified">✓</span>
+                  </div>
+                  <div class="supplier-role">Equipment Rentals</div>
+                </div>
+                <div class="supplier-price">$13<span class="unit">/day</span></div>
+              </div>
+              <div class="supplier-meta">
+                <div class="rating-small">
+                  <span class="star">★</span> 4.7 (142)
+                </div>
+                <div>• Mogadishu · 5 km</div>
+              </div>
+              <div class="supplier-actions">
+                <button class="view-profile-btn">View Profile</button>
+                <button class="call-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 00-1.02.24l-2.2 2.2a15.07 15.07 0 01-6.59-6.59l2.2-2.21a1 1 0 00.24-1.01A11.36 11.36 0 018.5 4a1 1 0 00-1-1H4a1 1 0 00-1 1 17 17 0 0017 17 1 1 0 001-1v-3.5a1 1 0 00-1-1z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <div class="nav-item">
+            <div class="nav-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            </div>
+            <div>Home</div>
+          </div>
+          <div class="nav-item active">
+            <div class="nav-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+            <div>Search</div>
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon" style="position: relative;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2 12h12l2-8H6"/><circle cx="9" cy="20" r="1.5" fill="currentColor"/><circle cx="18" cy="20" r="1.5" fill="currentColor"/></svg>
+              <div class="cart-badge">2</div>
+            </div>
+            <div>Cart</div>
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>Rentals</div>
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 016-6h4a6 6 0 016 6v2"/></svg>
+            </div>
+            <div>Profile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
