@@ -1,0 +1,78 @@
+# ───── Secrets & env ─────
+.env
+.env.local
+.env.production
+.env.*.local
+*.pem
+*.key
+*.cert
+service-account*.json
+
+# ───── OS & editors ─────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
+*.iml
+*.swp
+*.swo
+
+# ───── Logs & temp ─────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+tmp/
+coverage/
+.nyc_output/
+.cache/
+
+# ───── Node / backend ─────
+node_modules/
+dist/
+build/
+out/
+.next/
+.pnp
+.pnp.js
+
+# ───── Flutter / Dart / mobile ─────
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/.pub-cache/
+mobile/.pub/
+mobile/build/
+mobile/.metadata
+
+# Flutter platform-generated files
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/key.properties
+mobile/android/app/release/
+mobile/android/app/profile/
+mobile/android/app/debug/
+mobile/android/.idea/
+mobile/android/**/gradle-wrapper.jar
+
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/App.framework
+mobile/ios/Flutter/Flutter.framework
+mobile/ios/Flutter/Flutter.podspec
+mobile/ios/Flutter/Generated.xcconfig
+mobile/ios/Flutter/app.flx
+mobile/ios/Flutter/app.zip
+mobile/ios/Flutter/flutter_assets/
+mobile/ios/Flutter/flutter_export_environment.sh
+mobile/ios/ServiceDefinitions.json
+mobile/ios/Runner/GeneratedPluginRegistrant.*
+mobile/ios/.generated/
+
+mobile/web/.last_build_id
+
+# ───── Uploads / user content ─────
+uploads/
+backend/uploads/
