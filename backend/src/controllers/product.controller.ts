@@ -1,0 +1,115 @@
+/**
+ * Product controller — Zod schemas + thin handlers.
+ */
+import { Request, Response } from 'express';
+import { z } from 'zod';
+import { ApiResponse } from '../utils/apiResponse';
+import * as prodService from '../services/product.service';
+
+const conditionEnum = z.enum(['new', 'used', 'refurbished']);
+
+export const createSchema = z.object({
+  categoryId: z.string().uuid(),
+  name: z.string().min(2).max(200),
+  description: z.string().max(5000).optional(),
+  images: z.array(z.string().url()).max(10).optional(),
+  price: z.number().positive().max(9999999),
+  originalPrice: z.number().positive().max(9999999).optional(),
+  unit: z.string().min(1).max(30),
+  stock: z.number().int().min(0).default(0),
+  minOrder: z.number().int().min(1).default(1),
+  condition: conditionEnum.default('new'),
+  specifications: z.record(z.string(), z.unknown()).optional(),
+  tags: z.array(z.string().max(50)).max(20).optional(),
+});
+
+export const updateSchema = z
+  .object({
+    categoryId: z.string().uuid().optional(),
+    name: z.string().min(2).max(200).optional(),
+    description: z.string().max(5000).optional(),
+    images: z.array(z.string().url()).max(10).optional(),
+    price: z.number().positive().max(9999999).optional(),
+    originalPrice: z.number().positive().max(9999999).nullable().optional(),
+    unit: z.string().min(1).max(30).optional(),
+    stock: z.number().int().min(0).optional(),
+    minOrder: z.number().int().min(1).optional(),
+    condition: conditionEnum.optional(),
+    specifications: z.record(z.string(), z.unknown()).nullable().optional(),
+    tags: z.array(z.string().max(50)).max(20).optional(),
+    isActive: z.boolean().optional(),
+  })
+  .refine((v) => Object.keys(v).length > 0, 'At least one field required');
+
+export const listPublicQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+  categoryId: z.string().uuid().optional(),
+  shopId: z.string().uuid().optional(),
+  condition: conditionEnum.optional(),
+  minPrice: z.coerce.number().min(0).optional(),
+  maxPrice: z.coerce.number().min(0).optional(),
+  search: z.string().max(200).optional(),
+});
+
+export const myListQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+});
+
+export const idParamSchema = z.object({
+  id: z.string().uuid('Invalid product id'),
+});
+
+export async function create(req: Request, res: Response) {
+  const data = req.body as z.infer<typeof createSchema>;
+  const product = await prodService.createProduct(req.user!.id, data);
+  ApiResponse.created(res, { product });
+}
+
+export async function listPublic(req: Request, res: Response) {
+  const q = req.query as z.infer<typeof listPublicQuerySchema>;
+  const result = await prodService.listPublic(q);
+  ApiResponse.ok(res, {
+    products: result.rows,
+    pagination: {
+      page: q.page,
+      limit: q.limit,
+      total: result.total,
+      totalPages: Math.ceil(result.total / q.limit),
+    },
+  });
+}
+
+export async function listMine(req: Request, res: Response) {
+  const q = req.query as z.infer<typeof myListQuerySchema>;
+  const result = await prodService.listMine(req.user!.id, q.page, q.limit);
+  ApiResponse.ok(res, {
+    products: result.rows,
+    pagination: {
+      page: q.page,
+      limit: q.limit,
+      total: result.total,
+      totalPages: Math.ceil(result.total / q.limit),
+    },
+  });
+}
+
+export async function getOne(req: Request, res: Response) {
+  const { id } = req.params as z.infer<typeof idParamSchema>;
+  const product = await prodService.getPublicById(id);
+  ApiResponse.ok(res, { product });
+}
+
+export async function update(req: Request, res: Response) {
+  const { id } = req.params as z.infer<typeof idParamSchema>;
+  const data = req.body as z.infer<typeof updateSchema>;
+  const product = await prodService.updateProduct(req.user!.id, id, data);
+  ApiResponse.ok(res, { product }, 'Product updated');
+}
+
+export async function remove(req: Request, res: Response) {
+  const { id } = req.params as z.infer<typeof idParamSchema>;
+  await prodService.deleteProduct(req.user!.id, id);
+  ApiResponse.noContent(res);
+}
