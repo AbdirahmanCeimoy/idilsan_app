@@ -9,6 +9,7 @@ import '../../core/widgets/primary_gradient_button.dart';
 import '../addresses/data/address_model.dart';
 import '../cart/cart_controller.dart';
 import '../cart/data/cart_model.dart';
+import '../orders/order_success_screen.dart';
 
 class CheckoutScreen extends ConsumerStatefulWidget {
   const CheckoutScreen({super.key});
@@ -159,27 +160,13 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   }
 
   void _showSuccess(List<Map<String, dynamic>> orders) {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        icon: const Icon(Icons.check_circle_rounded,
-            color: AppColors.success, size: 48),
-        title: const Text('Order placed'),
-        content: Text(
-          '${orders.length} order${orders.length == 1 ? '' : 's'} created. '
-          'Order ${orders.first['order_number']} total '
-          '\$${orders.first['total']}.',
-          textAlign: TextAlign.center,
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => OrderSuccessScreen(
+          orders: orders,
+          paymentMethodLabel: _methods[_paymentIdx].name,
         ),
-        actions: [
-          FilledButton(
-            onPressed: () {
-              Navigator.pop(ctx);
-              Navigator.pop(context); // back to cart / home
-            },
-            child: const Text('Done'),
-          ),
-        ],
       ),
     );
   }
