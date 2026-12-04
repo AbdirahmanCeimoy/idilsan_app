@@ -11,6 +11,7 @@ class AppHeader extends StatelessWidget {
   final VoidCallback? onMore;
   final bool showBell;
   final bool hasUnread;
+  final VoidCallback? onBell;
   final VoidCallback? onCart;
   final int? cartCount;
 
@@ -22,6 +23,7 @@ class AppHeader extends StatelessWidget {
     this.onMore,
     this.showBell = true,
     this.hasUnread = true,
+    this.onBell,
     this.onCart,
     this.cartCount,
   });
@@ -118,7 +120,7 @@ class AppHeader extends StatelessWidget {
               children: [
                 _CircleIconButton(
                   icon: Icons.notifications_none_rounded,
-                  onTap: () {},
+                  onTap: onBell ?? () {},
                 ),
                 if (hasUnread)
                   Positioned(
