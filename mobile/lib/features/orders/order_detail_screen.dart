@@ -8,6 +8,7 @@ import '../../core/theme/app_text_styles.dart';
 import '../../core/theme/idilsan_theme.dart';
 import '../reviews/review_submit_screen.dart';
 import 'data/order_model.dart';
+import 'widgets/cancel_order_sheet.dart';
 import 'widgets/order_timeline.dart';
 
 /// Shows a single order: items, address, payment, totals, cancel.
@@ -193,48 +194,16 @@ class _Body extends ConsumerWidget {
       };
 
   Future<void> _confirmCancel(BuildContext context, WidgetRef ref) async {
-    final reasonCtrl = TextEditingController();
-    final confirmed = await showDialog<bool>(
+    final reason = await showModalBottomSheet<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(context.t('cancelConfirm')),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(context.t('cancelConfirmBody')),
-            AppSpacing.gapMd,
-            TextField(
-              controller: reasonCtrl,
-              maxLines: 2,
-              decoration: InputDecoration(
-                hintText: context.t('cancelReason'),
-                border: const OutlineInputBorder(),
-                isDense: true,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(context.t('cancel')),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.error,
-            ),
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(context.t('cancelOrder')),
-          ),
-        ],
+      isScrollControlled: true,
+      backgroundColor: context.colors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
+      builder: (_) => CancelOrderSheet(orderNumber: order.orderNumber),
     );
-
-    if (confirmed != true) return;
-    final reason = reasonCtrl.text.trim().isEmpty
-        ? 'Customer cancelled'
-        : reasonCtrl.text.trim();
+    if (reason == null || reason.isEmpty) return;
     try {
       await ref.read(orderRepoProvider).cancel(order.id, reason);
       ref.invalidate(orderDetailProvider(order.id));
