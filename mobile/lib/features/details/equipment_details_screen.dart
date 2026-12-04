@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/api/providers.dart';
+import '../../core/app/app_strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
@@ -8,10 +10,13 @@ import '../../core/widgets/primary_gradient_button.dart';
 import '../auth/auth_controller.dart';
 import '../auth/login_screen.dart';
 import '../cart/cart_controller.dart';
-import '../cart/cart_screen.dart';
 import '../catalog/data/product_model.dart';
 import '../catalog/data/rental_item_model.dart';
 import '../checkout/checkout_screen.dart';
+import '../rentals/rental_booking_screen.dart';
+import '../reviews/widgets/reviews_section.dart';
+import '../shops/shop_profile_screen.dart';
+import '../wishlist/wishlist_controller.dart';
 
 /// Accepts either a [product] OR a [rental]. Exactly one must be non-null.
 class EquipmentDetailsScreen extends ConsumerStatefulWidget {
@@ -56,18 +61,15 @@ class _EquipmentDetailsScreenState
                     _TopBar(
                       onBack: () => Navigator.pop(context),
                       title: _isRental ? 'Equipment Details' : 'Product Details',
+                      isRental: _isRental,
+                      itemId: _isRental ? _r!.id : _p!.id,
+                      itemName: _isRental ? _r!.name : _p!.name,
                     ),
                     AppSpacing.gapMd,
                     Padding(
                       padding: AppSpacing.screenPadding,
-                      child: _HeroImage(
-                        imageUrl: _isRental
-                            ? (_r!.images.isNotEmpty
-                                ? _r!.images.first
-                                : null)
-                            : (_p!.images.isNotEmpty
-                                ? _p!.images.first
-                                : null),
+                      child: _HeroCarousel(
+                        images: _isRental ? _r!.images : _p!.images,
                         rental: _isRental,
                       ),
                     ),
@@ -80,6 +82,13 @@ class _EquipmentDetailsScreenState
                         reviews: reviews,
                         product: _p,
                         rental: _r,
+                      ),
+                    ),
+                    AppSpacing.gapLg,
+                    Padding(
+                      padding: AppSpacing.screenPadding,
+                      child: _VisitShopStrip(
+                        shopId: _isRental ? _r!.shopId : _p!.shopId,
                       ),
                     ),
                     AppSpacing.gapLg,
@@ -108,6 +117,18 @@ class _EquipmentDetailsScreenState
                       ),
                       AppSpacing.gapLg,
                     ],
+                    Padding(
+                      padding: AppSpacing.screenPadding,
+                      child: ReviewsSection(
+                        productId: _isRental ? null : _p!.id,
+                        rentalItemId: _isRental ? _r!.id : null,
+                        aggregateRating:
+                            _isRental ? _r!.rating : _p!.rating,
+                        totalReviews:
+                            _isRental ? 0 : _p!.totalReviews,
+                      ),
+                    ),
+                    AppSpacing.gapLg,
                   ],
                 ),
               ),
@@ -136,28 +157,28 @@ class _EquipmentDetailsScreenState
       if (!mounted || !ref.read(authControllerProvider).isLoggedIn) return;
     }
 
+    // Rentals: hand off to the dedicated booking screen
+    // (date picker + cost breakdown + confirm).
+    if (_isRental) {
+      if (!mounted) return;
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => RentalBookingScreen(rental: _r!),
+        ),
+      );
+      return;
+    }
+
     try {
-      if (_isRental) {
-        final dates = await _pickRentalDates();
-        if (dates == null) return;
-        await ref.read(cartControllerProvider.notifier).addRental(
-              rentalItemId: _r!.id,
-              quantity: 1,
-              startDate: dates.start,
-              endDate: dates.end,
-            );
-      } else {
-        await ref
-            .read(cartControllerProvider.notifier)
-            .addProduct(_p!.id, _p!.minOrder);
-      }
+      await ref
+          .read(cartControllerProvider.notifier)
+          .addProduct(_p!.id, _p!.minOrder);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            _isRental
-                ? '${_r!.name} booking added to cart'
-                : '${_p!.name} added to cart',
+            '${_p!.name} added to cart',
           ),
           action: SnackBarAction(
             label: 'Checkout',
@@ -201,35 +222,32 @@ class _EquipmentDetailsScreenState
     return res ?? false;
   }
 
-  Future<({DateTime start, DateTime end})?> _pickRentalDates() async {
-    final now = DateTime.now();
-    final tomorrow = DateTime(now.year, now.month, now.day + 1);
-    final range = await showDateRangePicker(
-      context: context,
-      firstDate: tomorrow,
-      lastDate: now.add(const Duration(days: 365)),
-      initialDateRange: DateTimeRange(
-        start: tomorrow,
-        end: tomorrow.add(const Duration(days: 5)),
-      ),
-      helpText: 'Pick rental dates',
-      saveText: 'CONFIRM',
-    );
-    if (range == null) return null;
-    return (start: range.start, end: range.end);
-  }
 }
 
 // ============================================================
 // TOP BAR
 // ============================================================
-class _TopBar extends StatelessWidget {
+class _TopBar extends ConsumerWidget {
   final VoidCallback onBack;
   final String title;
-  const _TopBar({required this.onBack, required this.title});
+  final bool isRental;
+  final String itemId;
+  final String itemName;
+
+  const _TopBar({
+    required this.onBack,
+    required this.title,
+    required this.isRental,
+    required this.itemId,
+    required this.itemName,
+  });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final wishlist = ref.watch(wishlistControllerProvider);
+    final saved =
+        isRental ? wishlist.hasRental(itemId) : wishlist.hasProduct(itemId);
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(
           AppSpacing.lg, AppSpacing.md, AppSpacing.lg, AppSpacing.sm),
@@ -251,15 +269,39 @@ class _TopBar extends StatelessWidget {
           AppSpacing.wMd,
           Expanded(child: Text(title, style: AppTextStyles.h3)),
           Material(
-            color: AppColors.surface,
+            color: saved ? AppColors.primaryLight : AppColors.surface,
             shape: const CircleBorder(),
             child: InkWell(
               customBorder: const CircleBorder(),
-              onTap: () {},
-              child: const SizedBox(
+              onTap: () async {
+                final ctrl = ref.read(wishlistControllerProvider.notifier);
+                if (isRental) {
+                  await ctrl.toggleRental(itemId);
+                } else {
+                  await ctrl.toggleProduct(itemId);
+                }
+                if (!context.mounted) return;
+                final nowSaved = isRental
+                    ? ref.read(wishlistControllerProvider).hasRental(itemId)
+                    : ref.read(wishlistControllerProvider).hasProduct(itemId);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(nowSaved
+                        ? '$itemName ${context.t('savedToWishlist')}'
+                        : '$itemName ${context.t('removedFromWishlist')}'),
+                    duration: const Duration(seconds: 1),
+                  ),
+                );
+              },
+              child: SizedBox(
                 width: 44,
                 height: 44,
-                child: Icon(Icons.bookmark_border_rounded),
+                child: Icon(
+                  saved
+                      ? Icons.bookmark_rounded
+                      : Icons.bookmark_border_rounded,
+                  color: saved ? AppColors.primary : AppColors.textPrimary,
+                ),
               ),
             ),
           ),
@@ -270,45 +312,129 @@ class _TopBar extends StatelessWidget {
 }
 
 // ============================================================
-// HERO IMAGE
+// HERO CAROUSEL (PageView + dots)
 // ============================================================
-class _HeroImage extends StatelessWidget {
-  final String? imageUrl;
+class _HeroCarousel extends StatefulWidget {
+  final List<String> images;
   final bool rental;
-  const _HeroImage({this.imageUrl, this.rental = false});
+  const _HeroCarousel({required this.images, this.rental = false});
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 240,
-      decoration: BoxDecoration(
+  State<_HeroCarousel> createState() => _HeroCarouselState();
+}
+
+class _HeroCarouselState extends State<_HeroCarousel> {
+  final _ctrl = PageController();
+  int _idx = 0;
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  BoxDecoration _placeholder() => BoxDecoration(
         borderRadius: BorderRadius.circular(AppRadius.xl),
         gradient: LinearGradient(
-          colors: rental
+          colors: widget.rental
               ? const [Color(0xFFB4894F), Color(0xFF7A5922)]
               : const [Color(0xFF59C8F4), Color(0xFF168CF5)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        image: imageUrl != null
-            ? DecorationImage(
-                image: NetworkImage(imageUrl!),
-                fit: BoxFit.cover,
-                onError: (_, __) {},
-              )
-            : null,
-      ),
-      child: imageUrl != null
-          ? const SizedBox.shrink()
-          : Center(
-              child: Icon(
-                rental
-                    ? Icons.agriculture_rounded
-                    : Icons.inventory_2_outlined,
-                color: Colors.white,
-                size: 110,
+      );
+
+  Widget _fallbackIcon() => Center(
+        child: Icon(
+          widget.rental
+              ? Icons.agriculture_rounded
+              : Icons.inventory_2_outlined,
+          color: Colors.white,
+          size: 110,
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final imgs = widget.images;
+    final count = imgs.isEmpty ? 1 : imgs.length;
+
+    return Stack(
+      children: [
+        SizedBox(
+          height: 240,
+          width: double.infinity,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(AppRadius.xl),
+            child: PageView.builder(
+              controller: _ctrl,
+              itemCount: count,
+              onPageChanged: (i) => setState(() => _idx = i),
+              itemBuilder: (_, i) {
+                if (imgs.isEmpty) {
+                  return Container(
+                    decoration: _placeholder(),
+                    child: _fallbackIcon(),
+                  );
+                }
+                return Container(
+                  decoration: _placeholder().copyWith(
+                    image: DecorationImage(
+                      image: NetworkImage(imgs[i]),
+                      fit: BoxFit.cover,
+                      onError: (_, __) {},
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+        if (count > 1)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 12,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (int i = 0; i < count; i++)
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    margin: const EdgeInsets.symmetric(horizontal: 3),
+                    width: i == _idx ? 18 : 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: i == _idx
+                          ? Colors.white
+                          : Colors.white.withValues(alpha: 0.55),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        if (count > 1)
+          Positioned(
+            top: 12,
+            right: 12,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.45),
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(
+                '${_idx + 1} / $count',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
+          ),
+      ],
     );
   }
 }
@@ -795,6 +921,91 @@ class _BottomBar extends StatelessWidget {
                 expand: true,
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ============================================================
+// VISIT SHOP STRIP
+// ============================================================
+class _VisitShopStrip extends ConsumerWidget {
+  final String shopId;
+  const _VisitShopStrip({required this.shopId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final async = ref.watch(shopDetailProvider(shopId));
+    return InkWell(
+      borderRadius: BorderRadius.circular(AppRadius.xl),
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => ShopProfileScreen(shopId: shopId),
+        ),
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: AppColors.primaryLight,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(Icons.storefront_outlined,
+                  color: AppColors.primary, size: 22),
+            ),
+            AppSpacing.wMd,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  async.when(
+                    data: (shop) => Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            shop.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.labelLarge
+                                .copyWith(fontSize: 14),
+                          ),
+                        ),
+                        if (shop.isApproved) ...[
+                          const SizedBox(width: 4),
+                          const Icon(Icons.verified_rounded,
+                              size: 14, color: AppColors.primary),
+                        ],
+                      ],
+                    ),
+                    loading: () => Text('…',
+                        style: AppTextStyles.labelLarge),
+                    error: (_, __) => Text('Shop',
+                        style: AppTextStyles.labelLarge),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    context.t('visitShop'),
+                    style: AppTextStyles.bodySmall
+                        .copyWith(color: AppColors.primary),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right_rounded,
+                color: AppColors.textSecondary),
           ],
         ),
       ),
