@@ -33,6 +33,194 @@ class AppStrings {
       'loading': 'Loading…',
       'comingSoon': 'Coming soon',
 
+      // Notifications
+      'notifications': 'Notifications',
+      'markAllRead': 'Mark all read',
+      'noNotifications': 'No notifications yet',
+      'noNotificationsHint':
+          'Order updates, payment confirmations, and rental reminders will show up here.',
+      'justNow': 'just now',
+      'minAgoShort': 'm ago',
+      'hourAgoShort': 'h ago',
+      'dayAgoShort': 'd ago',
+
+      // Shop profile
+      'visitShop': 'Visit shop',
+      'callShop': 'Call',
+      'whatsapp': 'WhatsApp',
+      'directions': 'Directions',
+      'shopProducts': 'Products',
+      'shopRentals': 'Rentals',
+      'shopNoProducts': 'This shop has no products yet.',
+      'shopNoRentals': 'This shop has no rentals yet.',
+
+      // Browse / Categories
+      'materialsCategoriesLabel': 'Building materials',
+      'rentalCategoriesLabel': 'Rental equipment',
+      'noCategories': 'No categories yet.',
+
+      // Wishlist
+      'mySaved': 'My saved',
+      'savedToWishlist': 'saved',
+      'removedFromWishlist': 'removed',
+      'wishlistEmpty': 'Nothing saved yet',
+      'wishlistEmptyHint':
+          'Tap the bookmark on any product or equipment to keep it here for later.',
+      'clearWishlist': 'Clear wishlist',
+      'clearWishlistConfirm':
+          'This will remove all saved items. This cannot be undone.',
+
+      // Vendor dashboard
+      'vendorDashboard': 'Vendor dashboard',
+      'totalSales': 'Total sales',
+      'rating': 'Rating',
+      'pendingOrders': 'Pending',
+      'incomingOrders': 'Incoming orders',
+      'noIncomingOrders': 'No orders yet. Your shop is quiet.',
+      'noShopYet': 'Set up your shop',
+      'noShopYetHint':
+          "You don't have a shop yet. Create one to start selling materials and renting out equipment.",
+      'createShop': 'Create shop',
+      'shopCreated': 'Shop created — awaiting approval',
+      'welcomeVendor': 'Welcome to Idilsan',
+      'welcomeVendorHint':
+          'Tell buyers who you are and where to find you.',
+      'shopName': 'Shop name',
+      'shopNameHint': 'Berbera Construction Supplies',
+      'shopPhone': 'Shop phone',
+      'city': 'City',
+      'districtOptional': 'District (optional)',
+      'streetOptional': 'Street (optional)',
+      'whatsappOptional': 'WhatsApp (optional)',
+      'emailOptional': 'Email (optional)',
+      'shopDescription': 'About your shop',
+      'shopDescriptionHint':
+          'What do you sell? Who are your best customers?',
+      'shopApprovalNote':
+          'New shops are reviewed by Idilsan before going live. This usually takes under 24 hours.',
+
+      // Rentals hub (Rentals tab)
+      'rentalsHubTitle': 'Rentals',
+      'rentalsHubSubtitle': 'Heavy equipment, by the day',
+      'rentalsSearchHint': 'Search excavators, mixers, generators…',
+      'rentByDay': 'Rent by the day',
+      'rentalsHeroTitle': 'Operator-ready kit, delivered',
+      'rentalsHeroSub':
+          'Daily rates with operator and fuel options. Vetted vendors only.',
+      'rentalCategoriesTitle': 'By category',
+      'allCategories': 'All',
+      'availableNow': 'Available now',
+      'noRentalsAvailable': 'No rentals here yet',
+      'tryAnotherCategory': 'Try another category or pull down to refresh.',
+
+      'confirmOrder': 'Confirm order',
+      'markProcessing': 'Start processing',
+      'markShipping': 'Mark shipping',
+      'markDelivered': 'Mark delivered',
+      'addProduct': 'Add product',
+      'createProduct': 'Create product',
+      'creating': 'Creating…',
+      'productCreated': 'Product created',
+      'productName': 'Product name',
+      'productNameHint': 'Berbera Cement 50kg',
+      'category': 'Category',
+      'pickCategory': 'Pick a category',
+      'price': 'Price',
+      'unit': 'Unit',
+      'description': 'Description',
+      'descriptionHint': 'What makes this product worth buying?',
+
+      // My products (vendor)
+      'myProducts': 'My products',
+      'noProductsYet': 'No products yet',
+      'noProductsYetHint':
+          'Tap "Add product" below to list your first item.',
+      'editProduct': 'Edit product',
+      'saveChanges': 'Save changes',
+      'saving': 'Saving…',
+      'productUpdated': 'Product updated',
+      'markOutOfStock': 'Out of stock',
+      'markInStock': 'In stock',
+      'edit': 'Edit',
+      'delete': 'Delete',
+      'deleteProduct': 'Delete product',
+      'deleteProductConfirm':
+          'This will permanently remove the product. This cannot be undone.',
+
+      // My rentals (vendor)
+      'myRentals': 'My rentals',
+      'addRental': 'Add rental',
+      'addListing': 'Add listing',
+      'whatToAdd': 'What do you want to add?',
+      'noRentalsYet': 'No rentals yet',
+      'noRentalsYetHint':
+          'Tap "Add rental" to list your first piece of equipment.',
+      'editRental': 'Edit rental',
+      'createRental': 'Create rental',
+      'rentalCreated': 'Rental created',
+      'rentalUpdated': 'Rental updated',
+      'deleteRental': 'Delete rental',
+      'deleteRentalConfirm':
+          'This will permanently remove the rental. This cannot be undone.',
+      'markUnavailable': 'Unavailable',
+      'markAvailable': 'Available',
+      'rentalName': 'Rental name',
+      'rentalNameHint': 'Excavator CAT 320',
+      'quantity': 'Quantity',
+      'requiresOperator': 'Requires operator',
+      'requiresOperatorHint':
+          'Turn on if the customer needs your operator with this rental.',
+
+      // Order success + tracking timeline
+      'orderPlacedSubtitleOne':
+          'Your order is on its way to the vendor. You will get updates as it moves.',
+      'orderPlacedSubtitleMany':
+          '{n} orders are on their way to the vendors. You will get updates as they move.',
+      'orderNumbers': 'Order numbers',
+      'amountCharged': 'Amount charged',
+      'estimatedDelivery': 'Estimated delivery',
+      'whatHappensNext': 'What happens next',
+      'nextStepSmsTitle': 'We text you the update',
+      'nextStepSmsBody':
+          'An SMS confirms the order as soon as the vendor accepts it.',
+      'nextStepPackedTitle': 'Vendor packs your items',
+      'nextStepPackedBody':
+          'They prepare the materials and hand them to the driver.',
+      'nextStepTrackTitle': 'Track to your site',
+      'nextStepTrackBody':
+          'Watch the driver move from shop to delivery address.',
+      'trackOrder': 'Track order',
+      'continueShopping': 'Continue shopping',
+      'orderProgress': 'Order progress',
+      'timelinePlaced': 'Order placed',
+      'timelineConfirmed': 'Vendor confirmed',
+      'timelineProcessing': 'Packing',
+      'timelineShipping': 'Out for delivery',
+      'timelineDelivered': 'Delivered to site',
+      'timelineNow': 'NOW',
+      'timelineCancelled': 'Order cancelled',
+      'timelineCancelledHint':
+          'The order was cancelled. Any payment will be refunded.',
+      'timelineRefunded': 'Order refunded',
+      'timelineRefundedHint':
+          'The payment has been returned. Contact support if you did not receive it.',
+
+      // Reviews
+      'reviews': 'Reviews',
+      'noReviewsYet': 'No reviews yet. Be the first!',
+      'moreReviews': 'more reviews',
+      'writeReview': 'Write a review',
+      'reviewingItem': 'Reviewing',
+      'howWouldYouRate': 'How would you rate this item?',
+      'reviewTitle': 'Title (optional)',
+      'reviewTitleHint': 'Great value, fast delivery',
+      'reviewComment': 'Comment (optional)',
+      'reviewCommentHint': 'Tell others about your experience…',
+      'submitReview': 'Submit review',
+      'submitting': 'Submitting…',
+      'reviewSubmitted': 'Thanks — your review was posted',
+      'shopReply': 'Shop reply',
+
       // Bottom nav
       'navHome': 'Home',
       'navCatalog': 'Catalog',
@@ -74,6 +262,104 @@ class AppStrings {
       'noEquipment': 'No equipment available right now.',
       'siteDelivery': 'Mogadishu Site Delivery',
       'siteDeliveryNote': 'Guaranteed on-site dropoff within 4 hours.',
+
+      // Search
+      'searchTitle': 'Search',
+      'searchStartHint': 'Search cement, steel, equipment, or materials',
+      'searchEmptyPrompt':
+          'Type to find materials, tools, or equipment across all shops.',
+      'searchNoResults': 'No results',
+      'searchNoResultsBody':
+          'Try a different word, remove filters, or broaden your price range.',
+      'filters': 'Filters',
+      'filterCategory': 'Category',
+      'filterPrice': 'Price range (\$)',
+      'filterSort': 'Sort by',
+      'filterClear': 'Clear all',
+      'filterApply': 'Apply',
+      'sortNewest': 'Newest',
+      'sortPriceAsc': 'Price: Low to High',
+      'sortPriceDesc': 'Price: High to Low',
+      'sortNameAsc': 'Name (A-Z)',
+      'priceAny': 'Any',
+      'resultsCount': 'results',
+      'activeFilters': 'Active filters',
+
+      // Orders
+      'yourOrders': 'Your Orders',
+      'ordersEmpty': 'No orders yet',
+      'ordersEmptyBody': 'Your orders will appear here after checkout.',
+      'orderDetails': 'Order Details',
+      'orderItems': 'Order Items',
+      'deliveryAddress': 'Delivery Address',
+      'paymentMethod': 'Payment Method',
+      'orderSummary': 'Order Summary',
+      'placedOn': 'Placed on',
+      'cancelOrder': 'Cancel Order',
+      'cancelReason': 'Reason for cancelling',
+      'cancelConfirm': 'Cancel this order?',
+      'cancelConfirmBody':
+          'The vendor will be notified. This cannot be undone.',
+      'statusPending': 'Pending',
+      'statusConfirmed': 'Confirmed',
+      'statusProcessing': 'Processing',
+      'statusShipping': 'Shipping',
+      'statusDelivered': 'Delivered',
+      'statusCancelled': 'Cancelled',
+      'statusRefunded': 'Refunded',
+      'payPending': 'Payment pending',
+      'payPaid': 'Paid',
+      'payFailed': 'Payment failed',
+      'payRefunded': 'Refunded',
+
+      // Register / OTP
+      'createAccount': 'Create account',
+      'registerSubtitle':
+          'Join IDILSAN to shop materials, rent equipment, and track deliveries.',
+      'fullName': 'Full name',
+      'namePlaceholder': 'Mohamed Ali',
+      'choosePassword': 'Choose a password',
+      'register': 'Register',
+      'registering': 'Creating…',
+      'haveAccount': 'Have an account?',
+      'signInLink': 'Sign in',
+      'noAccount': 'No account?',
+      'registerLink': 'Register',
+      'verifyTitle': 'Verify your phone',
+      'verifySubtitle': 'We sent a 6-digit code to',
+      'verifyHint': 'Enter the 6-digit code',
+      'verify': 'Verify',
+      'verifying': 'Verifying…',
+      'devOtp':
+          'Dev code (ignore in production — real SMS goes to your phone)',
+
+      // Rental Booking
+      'rentalBooking': 'Book Rental',
+      'pickDates': 'Pick dates',
+      'startDate': 'Start',
+      'endDate': 'End',
+      'durationDays': 'Duration',
+      'daysWord': 'days',
+      'estCost': 'Estimated cost',
+      'perDay': '/ day',
+      'addDeposit': 'Refundable deposit',
+      'grandTotal': 'Grand total',
+      'confirmBooking': 'Confirm booking',
+
+      // Addresses
+      'myAddresses': 'My Addresses',
+      'addAddress': 'Add Address',
+      'addressesEmpty': 'No saved addresses',
+      'addressesEmptyBody':
+          'Add a delivery address so orders know where to go.',
+      'addressLabel': 'Label (e.g. Home, Site)',
+      'addressCity': 'City',
+      'addressDistrict': 'District',
+      'addressStreet': 'Street',
+      'addressLandmark': 'Nearby landmark',
+      'setDefault': 'Set as default',
+      'defaultAddress': 'Default',
+      'save': 'Save',
 
       // Details
       'equipmentDetails': 'Equipment Details',
@@ -175,6 +461,196 @@ class AppStrings {
       'loading': 'Soo rogaya…',
       'comingSoon': 'Dhawaan',
 
+      // Notifications
+      'notifications': 'Ogeysiisyo',
+      'markAllRead': 'Dhammaan akhri',
+      'noNotifications': 'Weli ogeysiis ma jiro',
+      'noNotificationsHint':
+          'Cusboonaysiinta amarada, oggolaanshaha lacagta iyo xusuusinta kiro ayaa halkan ka muuqan doona.',
+      'justNow': 'imikaan',
+      'minAgoShort': 'd ka hor',
+      'hourAgoShort': 's ka hor',
+      'dayAgoShort': 'm ka hor',
+
+      // Shop profile
+      'visitShop': 'Booqo dukaanka',
+      'callShop': 'Wac',
+      'whatsapp': 'WhatsApp',
+      'directions': 'Tilmaamaha',
+      'shopProducts': 'Alaab',
+      'shopRentals': 'Kiro',
+      'shopNoProducts': 'Dukaankani weli alaab ma lahan.',
+      'shopNoRentals': 'Dukaankani weli kiro ma lahan.',
+
+      // Browse / Categories
+      'materialsCategoriesLabel': 'Qalabka dhismaha',
+      'rentalCategoriesLabel': 'Qalabka kirada',
+      'noCategories': 'Weli qeybsan ma jiraan.',
+
+      // Wishlist
+      'mySaved': 'Kuwa aan kaydiyay',
+      'savedToWishlist': 'waa la kaydiyay',
+      'removedFromWishlist': 'waa laga saaray',
+      'wishlistEmpty': 'Weli wax lama kaydin',
+      'wishlistEmptyHint':
+          'Riix calaamadda bookmark ee alaab/qalab kasta si aad halkan ugu keydiso.',
+      'clearWishlist': 'Nadiifi list-ka',
+      'clearWishlistConfirm':
+          'Taani waxay ka saari doontaa dhammaan alaabta kaydsan. Lama rogi karo.',
+
+      // Vendor dashboard
+      'vendorDashboard': 'Dashboard-ka iibiyaha',
+      'totalSales': 'Iibka guud',
+      'rating': 'Qiimeyn',
+      'pendingOrders': 'Sugaya',
+      'incomingOrders': 'Amarrada soo socda',
+      'noIncomingOrders': 'Weli amar ma jiro. Dukaankaagu wuu xasilloon yahay.',
+      'noShopYet': 'Dejiyo dukaankaaga',
+      'noShopYetHint':
+          'Weli dukaan ma lihid. Abuur mid si aad u bilowdo iibinta alaabta iyo kiraynta qalabka.',
+      'createShop': 'Abuur dukaan',
+      'shopCreated': 'Dukaanka waa la abuuray — sugayaa oggolaansho',
+      'welcomeVendor': 'Ku soo dhowoow Idilsan',
+      'welcomeVendorHint':
+          'U sheeg iibsadeyaasha cidda aad tahay iyo meesha laguu heli karo.',
+      'shopName': 'Magaca dukaanka',
+      'shopNameHint': 'Berbera Construction Supplies',
+      'shopPhone': 'Telefoonka dukaanka',
+      'city': 'Magaalada',
+      'districtOptional': 'Degmada (ikhtiyaari)',
+      'streetOptional': 'Jidka (ikhtiyaari)',
+      'whatsappOptional': 'WhatsApp (ikhtiyaari)',
+      'emailOptional': 'Iimayl (ikhtiyaari)',
+      'shopDescription': 'Ku saabsan dukaankaaga',
+      'shopDescriptionHint':
+          'Maxaad iibsataa? Yaa ah macaamiishaada ugu fiican?',
+      'shopApprovalNote':
+          'Dukaamada cusub waxaa dib u eegaya Idilsan ka hor inta aan la hawl-gelin. Waxay caadi ahaan qaadataa in ka yar 24 saacadood.',
+
+      // Rentals hub (Rentals tab)
+      'rentalsHubTitle': 'Kiro',
+      'rentalsHubSubtitle': 'Qalab culus, maalin walba',
+      'rentalsSearchHint':
+          'Raadi excavators, mixers, generators…',
+      'rentByDay': 'Kiro maalintii',
+      'rentalsHeroTitle': 'Qalab operator leh, kuu keenaya',
+      'rentalsHeroSub':
+          'Qiimayn maalinle oo leh operator iyo shidaal. Iibiye hubsan uun.',
+      'rentalCategoriesTitle': 'Qaybaha',
+      'allCategories': 'Dhammaan',
+      'availableNow': 'Diyaar hadda',
+      'noRentalsAvailable': 'Weli kiro halkan ma jiro',
+      'tryAnotherCategory':
+          'Isku day qayb kale ama hoos u jiid si aad u cusbooneysiiso.',
+
+      'confirmOrder': 'Oggolow amarka',
+      'markProcessing': 'Bilaw diyaargarayn',
+      'markShipping': 'Rar',
+      'markDelivered': 'Keenay',
+      'addProduct': 'Ku dar alaab',
+      'createProduct': 'Abuur alaabta',
+      'creating': 'Abuuraya…',
+      'productCreated': 'Alaabta waa la abuuray',
+      'productName': 'Magaca alaabta',
+      'productNameHint': 'Sibidh Berbera 50kg',
+      'category': 'Qeybta',
+      'pickCategory': 'Dooro qeyb',
+      'price': 'Qiimaha',
+      'unit': 'Qiyaasta',
+      'description': 'Faahfaahin',
+      'descriptionHint': 'Maxay tahay waxa alaabta ka iibsan karta ah?',
+
+      // My products (vendor)
+      'myProducts': 'Alaabtayda',
+      'noProductsYet': 'Weli alaab ma jirto',
+      'noProductsYetHint':
+          'Riix "Ku dar alaab" si aad u dhigto alaabtaada ugu horreysa.',
+      'editProduct': 'Tafatir alaabta',
+      'saveChanges': 'Keydi isbeddellada',
+      'saving': 'Keydinayaa…',
+      'productUpdated': 'Alaabta waa la cusbooneysiiyay',
+      'markOutOfStock': 'Dhamaaday',
+      'markInStock': 'Waa la heli karaa',
+      'edit': 'Tafatir',
+      'delete': 'Tir',
+      'deleteProduct': 'Tir alaabta',
+      'deleteProductConfirm':
+          'Taani waxay si joogto ah uga saari doontaa alaabta. Lama rogi karo.',
+
+      // My rentals (vendor)
+      'myRentals': 'Kirodaydu',
+      'addRental': 'Ku dar kiro',
+      'addListing': 'Ku dar liiska',
+      'whatToAdd': 'Maxaad rabtaa inaad ku darto?',
+      'noRentalsYet': 'Weli kiro ma jirto',
+      'noRentalsYetHint':
+          'Riix "Ku dar kiro" si aad u dhigto mashiinkaaga ugu horreeya.',
+      'editRental': 'Beddel kirada',
+      'createRental': 'Abuur kiro',
+      'rentalCreated': 'Kirada waa la abuuray',
+      'rentalUpdated': 'Kirada waa la cusboonaysiiyay',
+      'deleteRental': 'Tir kirada',
+      'deleteRentalConfirm':
+          'Taani waxay si joogto ah uga saari doontaa kirada. Lama rogi karo.',
+      'markUnavailable': 'Diyaar maaha',
+      'markAvailable': 'Diyaar',
+      'rentalName': 'Magaca kirada',
+      'rentalNameHint': 'Excavator CAT 320',
+      'quantity': 'Tirada',
+      'requiresOperator': 'U baahan operator',
+      'requiresOperatorHint':
+          'Dhaadhac haddii macaamilku u baahan yahay in operatorkaaga uu la socdo.',
+
+      // Order success + tracking timeline
+      'orderPlacedSubtitleOne':
+          'Dalabkaagu waxa uu u socdaa iibiyaha. Waxaad helaysaa warbixin markasta oo wax is beddelo.',
+      'orderPlacedSubtitleMany':
+          '{n} dalab ayaa loo diray iibiyeyaasha. Waxaad helaysaa warbixin markasta oo wax is beddelo.',
+      'orderNumbers': 'Lambarrada dalabka',
+      'amountCharged': 'Lacagta la bixiyay',
+      'estimatedDelivery': 'Keenista la saadaalinayo',
+      'whatHappensNext': 'Maxaa xiga?',
+      'nextStepSmsTitle': 'Fariin ayaan kuu soo dirnaa',
+      'nextStepSmsBody':
+          'SMS ayaa xaqiijin kuu sameynaya marka iibiyuhu aqbalo dalabka.',
+      'nextStepPackedTitle': 'Iibiyuhu wuu ku soo xirayaa',
+      'nextStepPackedBody':
+          'Iibiyuhu alaabta wuu diyaariyaa oo uu u gudbiyaa darawalka.',
+      'nextStepTrackTitle': 'Raac ilaa goobta',
+      'nextStepTrackBody':
+          'Eeg sida darawalku uga guurayo dukaanka ilaa goobta.',
+      'trackOrder': 'Raac dalabka',
+      'continueShopping': 'Sii iibso',
+      'orderProgress': 'Horumarka dalabka',
+      'timelinePlaced': 'Dalabka waa la diray',
+      'timelineConfirmed': 'Iibiyuhu wuu xaqiijiyay',
+      'timelineProcessing': 'Diyaarin',
+      'timelineShipping': 'Keenid',
+      'timelineDelivered': 'La keenay goobta',
+      'timelineNow': 'HADDA',
+      'timelineCancelled': 'Dalabka waa la joojiyay',
+      'timelineCancelledHint':
+          'Dalabka waa la joojiyay. Lacagta la bixiyay waa laguu soo celin doonaa.',
+      'timelineRefunded': 'Dalabka waa la soo celiyay',
+      'timelineRefundedHint':
+          'Lacagta waa la soo celiyay. La xidhiidh taageerada haddii aadan helin.',
+
+      // Reviews
+      'reviews': 'Qiimeyn',
+      'noReviewsYet': 'Weli qiimeyn ma jiro. Noqo mid ugu horeeya!',
+      'moreReviews': 'qiimeyn kale',
+      'writeReview': 'Qoro qiimeyn',
+      'reviewingItem': 'Waxaad qiimaynaysaa',
+      'howWouldYouRate': 'Sideed u qiimeyn lahayd alaabtan?',
+      'reviewTitle': 'Cinwaan (ikhtiyaari)',
+      'reviewTitleHint': 'Qiimo wacan, keenid dhakhso ah',
+      'reviewComment': 'Faallo (ikhtiyaari)',
+      'reviewCommentHint': 'U sheeg dadka kale khibradaada…',
+      'submitReview': 'Dir qiimeynta',
+      'submitting': 'Dirayaa…',
+      'reviewSubmitted': 'Mahadsanid — qiimeyntaada waa la dhejiyay',
+      'shopReply': 'Jawaabta dukaanka',
+
       'navHome': 'Bogga',
       'navCatalog': 'Alaab',
       'navOrders': 'Dalbasho',
@@ -213,6 +689,105 @@ class AppStrings {
       'noEquipment': 'Qalab kira ah ma jiraan hadda.',
       'siteDelivery': 'Keenista Goobta Muqdisho',
       'siteDeliveryNote': 'Hubin oo loo keeni 4 saacadood gudahood.',
+
+      // Search
+      'searchTitle': 'Raadi',
+      'searchStartHint': 'Raadi sumud, bir, qalab, ama alaab kale',
+      'searchEmptyPrompt':
+          'Qor magac si aad u hesho alaabta, qalabka, ama mashiinada suuqyada oo dhan.',
+      'searchNoResults': 'Wax lama helin',
+      'searchNoResultsBody':
+          'Isku day eray kale, ka saar shaandhooyinka, ama ballaari qiimaha.',
+      'filters': 'Shaandhooyin',
+      'filterCategory': 'Qeybta',
+      'filterPrice': 'Kala-duwanaanshaha qiimaha (\$)',
+      'filterSort': 'Ku kala sooc',
+      'filterClear': 'Nadiifi dhammaan',
+      'filterApply': 'Dabaq',
+      'sortNewest': 'Kuwa cusub',
+      'sortPriceAsc': 'Qiimo: Yar → Weyn',
+      'sortPriceDesc': 'Qiimo: Weyn → Yar',
+      'sortNameAsc': 'Magaca (A-Z)',
+      'priceAny': 'Dhammaan',
+      'resultsCount': 'natiijo',
+      'activeFilters': 'Shaandhooyinka firfircoon',
+
+      // Orders
+      'yourOrders': 'Dalbashooyinkaaga',
+      'ordersEmpty': 'Dalbasho weli ma jirto',
+      'ordersEmptyBody':
+          'Dalbashooyinkaaga halkan ayay ka muuqan doonaan markaad iibsato.',
+      'orderDetails': 'Faahfaahinta Dalbashada',
+      'orderItems': 'Alaabta Dalbashada',
+      'deliveryAddress': 'Cinwaanka Keenista',
+      'paymentMethod': 'Qaabka Lacag Bixinta',
+      'orderSummary': 'Soo koobida Dalbashada',
+      'placedOn': 'La diray',
+      'cancelOrder': 'Jooji Dalbashada',
+      'cancelReason': 'Sababta jooj-inta',
+      'cancelConfirm': 'Jooji dalbashadaan?',
+      'cancelConfirmBody':
+          'Iibiyaha waa la ogeysiin doonaa. Taan laguma soo celin karo.',
+      'statusPending': 'La sugayaa',
+      'statusConfirmed': 'La xaqiijiyay',
+      'statusProcessing': 'La diyaarinayaa',
+      'statusShipping': 'La soo diray',
+      'statusDelivered': 'La gaadhay',
+      'statusCancelled': 'La joojiyay',
+      'statusRefunded': 'La soo celiyay',
+      'payPending': 'Lacag bixin sugaya',
+      'payPaid': 'La bixiyay',
+      'payFailed': 'Lacag bixin fashilantay',
+      'payRefunded': 'La soo celiyay',
+
+      // Register / OTP
+      'createAccount': 'Samee akoon',
+      'registerSubtitle':
+          'Ku biir IDILSAN si aad u iibsato alaabta dhismaha, u kiraysato qalab, iyo u raacdo gaadiidka.',
+      'fullName': 'Magaca buuxa',
+      'namePlaceholder': 'Maxamed Cali',
+      'choosePassword': 'Dooro furaha sirta',
+      'register': 'Diiwaangeli',
+      'registering': 'La abuurayaa…',
+      'haveAccount': 'Akoon ma leedahay?',
+      'signInLink': 'Soo gal',
+      'noAccount': 'Akoon ma lihid?',
+      'registerLink': 'Diiwaangeli',
+      'verifyTitle': 'Xaqiiji talifankaaga',
+      'verifySubtitle': 'Waxaan u dirnay kod 6-god ah',
+      'verifyHint': 'Gali kodka 6-godka ah',
+      'verify': 'Xaqiiji',
+      'verifying': 'La xaqiijinayaa…',
+      'devOtp':
+          'Kod horumarinta (iska deyn — ciyaarta runta ah SMS ayaa loo soo dirayaa)',
+
+      // Rental Booking
+      'rentalBooking': 'Qorsheynta Kirada',
+      'pickDates': 'Dooro taariikhaha',
+      'startDate': 'Bilaw',
+      'endDate': 'Dhammaad',
+      'durationDays': 'Muddada',
+      'daysWord': 'maalin',
+      'estCost': 'Qiimaha la qiyaasay',
+      'perDay': '/ maalin',
+      'addDeposit': 'Deebaaji la soo celin',
+      'grandTotal': 'Isugeynta Guud',
+      'confirmBooking': 'Xaqiiji qorsheynta',
+
+      // Addresses
+      'myAddresses': 'Cinwaanadayda',
+      'addAddress': 'Ku dar Cinwaan',
+      'addressesEmpty': 'Cinwaan la keyday ma jirto',
+      'addressesEmptyBody':
+          'Ku dar cinwaan si dalbashada loo ogaado halka la gaadhsiin doono.',
+      'addressLabel': 'Magac (tus. Guriga, Site)',
+      'addressCity': 'Magaalada',
+      'addressDistrict': 'Degmada',
+      'addressStreet': 'Jidka',
+      'addressLandmark': 'Calaamadaha dhow',
+      'setDefault': 'U dhig mid caadi ah',
+      'defaultAddress': 'Caadi',
+      'save': 'Keyd',
 
       'equipmentDetails': 'Faahfaahinta Qalabka',
       'productDetails': 'Faahfaahinta Alaabta',
