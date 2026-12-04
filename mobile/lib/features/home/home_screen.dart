@@ -17,11 +17,14 @@ import '../auth/auth_controller.dart';
 import '../auth/login_screen.dart';
 import '../cart/cart_controller.dart';
 import '../cart/cart_screen.dart';
-import '../catalog/catalog_screen.dart';
 import '../catalog/data/category_model.dart';
 import '../catalog/data/product_model.dart';
 import '../catalog/data/rental_item_model.dart';
+import '../browse/browse_screen.dart';
+import '../browse/categories_screen.dart';
 import '../details/equipment_details_screen.dart';
+import '../notifications/notifications_screen.dart';
+import '../search/search_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -36,6 +39,10 @@ class HomeScreen extends ConsumerWidget {
         ref.watch(categoriesProvider('rental'));
     final productsAsync = ref.watch(productsProvider(const ProductQuery(limit: 4)));
     final rentalsAsync = ref.watch(rentalItemsProvider);
+    final unreadCount = ref.watch(notificationsUnreadCountProvider).maybeWhen(
+          data: (n) => n,
+          orElse: () => 0,
+        );
 
     // Refresh cart when the user signs in.
     ref.listen(authControllerProvider, (prev, next) {
@@ -69,11 +76,25 @@ class HomeScreen extends ConsumerWidget {
                 MaterialPageRoute(builder: (_) => const CartScreen()),
               ),
               cartCount: cart.itemCount,
+              hasUnread: unreadCount > 0,
+              onBell: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+              ),
             ),
             Padding(
               padding: AppSpacing.screenPadding,
-              child: SearchBarField(
-                hint: context.t('searchHint'),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const SearchScreen()),
+                ),
+                child: AbsorbPointer(
+                  child: SearchBarField(
+                    hint: context.t('searchHint'),
+                  ),
+                ),
               ),
             ),
             AppSpacing.gapLg,
@@ -87,7 +108,12 @@ class HomeScreen extends ConsumerWidget {
               child: SectionHeader(
                 title: context.t('constructionCategories'),
                 trailingLabel: context.t('viewAll'),
-                onTrailingTap: () {},
+                onTrailingTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const CategoriesScreen(),
+                  ),
+                ),
               ),
             ),
             AppSpacing.gapMd,
@@ -103,7 +129,12 @@ class HomeScreen extends ConsumerWidget {
                 trailingLabel: context.t('viewAll'),
                 onTrailingTap: () => Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const CatalogScreen()),
+                  MaterialPageRoute(
+                    builder: (_) => BrowseScreen(
+                      title: context.t('popularMaterials'),
+                      mode: BrowseMode.products,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -119,11 +150,14 @@ class HomeScreen extends ConsumerWidget {
                 title: context.t('featuredRentals'),
                 leadingIcon: Icons.build_outlined,
                 leadingIconColor: context.colors.primary,
-                trailingSmallText: Text(
-                  context.t('verifiedOperators'),
-                  style: AppTextStyles.bodySmall.copyWith(
-                    color: context.colors.textSecondary,
-                    fontWeight: FontWeight.w600,
+                trailingLabel: context.t('viewAll'),
+                onTrailingTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => BrowseScreen(
+                      title: context.t('featuredRentals'),
+                      mode: BrowseMode.rentals,
+                    ),
                   ),
                 ),
               ),
