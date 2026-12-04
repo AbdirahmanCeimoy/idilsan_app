@@ -6,6 +6,7 @@ import '../../core/theme/app_text_styles.dart';
 import '../../core/theme/idilsan_theme.dart';
 import '../../core/widgets/primary_gradient_button.dart';
 import 'auth_controller.dart';
+import 'register_screen.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -137,6 +138,27 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 onPressed: auth.loading ? null : _submit,
                 expand: true,
                 height: 54,
+              ),
+              AppSpacing.gapLg,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    context.t('noAccount'),
+                    style: AppTextStyles.bodyMedium
+                        .copyWith(color: c.textSecondary),
+                  ),
+                  const SizedBox(width: 4),
+                  TextButton(
+                    onPressed: () => Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const RegisterScreen(),
+                      ),
+                    ),
+                    child: Text(context.t('registerLink')),
+                  ),
+                ],
               ),
             ],
           ),
