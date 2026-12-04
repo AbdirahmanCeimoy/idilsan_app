@@ -22,6 +22,7 @@ import rentalRoutes from './rental.routes';
 import reviewRoutes from './review.routes';
 import paymentRoutes from './payment.routes';
 import notificationRoutes from './notification.routes';
+import uploadRoutes from './upload.routes';
 
 const router = Router();
 
@@ -37,5 +38,6 @@ router.use('/rentals', rentalRoutes);
 router.use('/reviews', reviewRoutes);
 router.use('/payments', paymentRoutes);
 router.use('/notifications', notificationRoutes);
+router.use('/uploads', uploadRoutes);
 
 export default router;

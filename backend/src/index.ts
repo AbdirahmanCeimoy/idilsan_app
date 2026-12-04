@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
+import path from 'path';
 
 import { env } from './config/env';
 import { testConnection, closeDatabase } from './config/database';
@@ -63,6 +64,17 @@ app.get('/health', (_req: Request, res: Response) => {
     uptime: process.uptime(),
   });
 });
+
+// ============================================================
+// STATIC UPLOADS (served without auth so URLs can be embedded)
+// ============================================================
+app.use(
+  '/uploads',
+  express.static(path.resolve(process.cwd(), 'uploads'), {
+    maxAge: '30d',
+    fallthrough: false,
+  })
+);
 
 // ============================================================
 // API ROUTES
