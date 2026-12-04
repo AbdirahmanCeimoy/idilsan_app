@@ -99,6 +99,31 @@ class AppStrings {
       'shopApprovalNote':
           'New shops are reviewed by Idilsan before going live. This usually takes under 24 hours.',
 
+      // Image upload
+      'photosLabel': 'Photos',
+      'photosHint':
+          'Up to {n} photos. Buyers see the first photo on the catalog grid.',
+      'addPhoto': 'Add photo',
+
+      // Order cancel sheet
+      'cancelOrderTitle': 'Cancel this order',
+      'order': 'Order',
+      'cancelPickReason': 'Pick a reason',
+      'cancelReasonChanged': 'Changed my mind',
+      'cancelReasonWrong': 'Wrong item or spec',
+      'cancelReasonTooSlow': 'Delivery too slow',
+      'cancelReasonDup': 'Duplicate order',
+      'cancelReasonOther': 'Other',
+      'cancelReasonOptional': 'Add a note (optional)',
+      'cancelReasonRequired': 'Tell us what happened (required)',
+      'cancelReasonHint':
+          "Share any details that help the vendor understand.",
+      'cancelReasonTooShort':
+          'Please add at least a few words — minimum 5 characters.',
+      'cancelRefundNote':
+          "If you've already paid, the refund will land on the same method within 2 business days.",
+      'keepOrder': 'Keep it',
+
       // Rentals hub (Rentals tab)
       'rentalsHubTitle': 'Rentals',
       'rentalsHubSubtitle': 'Heavy equipment, by the day',
@@ -526,6 +551,31 @@ class AppStrings {
           'Maxaad iibsataa? Yaa ah macaamiishaada ugu fiican?',
       'shopApprovalNote':
           'Dukaamada cusub waxaa dib u eegaya Idilsan ka hor inta aan la hawl-gelin. Waxay caadi ahaan qaadataa in ka yar 24 saacadood.',
+
+      // Image upload
+      'photosLabel': 'Sawirrada',
+      'photosHint':
+          'Ilaa {n} sawir. Iibsadaha wuxuu arkaa sawirka hore marka hore.',
+      'addPhoto': 'Ku dar sawir',
+
+      // Order cancel sheet
+      'cancelOrderTitle': 'Jooji dalabkan',
+      'order': 'Dalab',
+      'cancelPickReason': 'Dooro sababta',
+      'cancelReasonChanged': 'Fikradayda waan beddelay',
+      'cancelReasonWrong': 'Alaab khalad ah',
+      'cancelReasonTooSlow': 'Keenistu way daahday',
+      'cancelReasonDup': 'Dalab la mid ah ayaan diray',
+      'cancelReasonOther': 'Kale',
+      'cancelReasonOptional': 'Ku dar faallo (ikhtiyaari)',
+      'cancelReasonRequired': 'Nagu sheeg waxa dhacay (lama maarmaan)',
+      'cancelReasonHint':
+          'La wadaag faahfaahin iibiyaha u caawinta.',
+      'cancelReasonTooShort':
+          'Fadlan ku dar erayo yar — ugu yaraan 5 xaraf.',
+      'cancelRefundNote':
+          'Haddii aad lacagta bixisay, waxaa lagu soo celin doonaa isla habka 2 maalin shaqo gudahood.',
+      'keepOrder': 'Ha jarin',
 
       // Rentals hub (Rentals tab)
       'rentalsHubTitle': 'Kiro',

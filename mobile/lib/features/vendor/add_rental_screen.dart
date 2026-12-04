@@ -10,6 +10,7 @@ import '../../core/theme/idilsan_theme.dart';
 import '../../core/widgets/primary_gradient_button.dart';
 import '../catalog/data/category_model.dart';
 import '../catalog/data/rental_item_model.dart';
+import '../uploads/widgets/image_picker_row.dart';
 
 const _rentalConditions = ['new', 'excellent', 'good', 'fair'];
 
@@ -32,6 +33,7 @@ class _AddRentalScreenState extends ConsumerState<AddRentalScreen> {
   late String _condition;
   bool _requiresOperator = false;
   String? _categoryId;
+  List<String> _images = const [];
   bool _submitting = false;
   String? _error;
 
@@ -51,6 +53,7 @@ class _AddRentalScreenState extends ConsumerState<AddRentalScreen> {
     _condition = it?.condition ?? 'good';
     _requiresOperator = it?.requiresOperator ?? false;
     _categoryId = it?.categoryId;
+    _images = it?.images ?? const [];
   }
 
   @override
@@ -86,6 +89,7 @@ class _AddRentalScreenState extends ConsumerState<AddRentalScreen> {
           condition: _condition,
           requiresOperator: _requiresOperator,
           description: _description.text.trim(),
+          images: _images,
         );
       } else {
         await repo.createRentalItem(
@@ -97,6 +101,7 @@ class _AddRentalScreenState extends ConsumerState<AddRentalScreen> {
           condition: _condition,
           requiresOperator: _requiresOperator,
           description: _description.text.trim(),
+          images: _images,
         );
       }
       if (!mounted) return;
@@ -138,6 +143,11 @@ class _AddRentalScreenState extends ConsumerState<AddRentalScreen> {
         child: ListView(
           padding: const EdgeInsets.all(AppSpacing.lg),
           children: [
+            ImagePickerRow(
+              initialUrls: _images,
+              onChanged: (urls) => setState(() => _images = urls),
+            ),
+            AppSpacing.gapLg,
             _label(context, context.t('rentalName')),
             const SizedBox(height: 6),
             TextFormField(

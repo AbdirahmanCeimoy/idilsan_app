@@ -55,6 +55,9 @@ dependencies:
   # Device preview (auto-loads an iPhone/Android frame around the app in dev)
   device_preview: ^1.2.0
 
+  # Image picker for product/rental photo uploads (gallery + camera)
+  image_picker: ^1.1.2
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

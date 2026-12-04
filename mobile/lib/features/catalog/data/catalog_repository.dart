@@ -79,6 +79,7 @@ class CatalogRepository {
     required int minOrder,
     required String condition,
     String? description,
+    List<String>? images,
   }) async {
     final res = await _api.dio.post('/api/products', data: {
       'categoryId': categoryId,
@@ -90,6 +91,7 @@ class CatalogRepository {
       'condition': condition,
       if (description != null && description.isNotEmpty)
         'description': description,
+      if (images != null && images.isNotEmpty) 'images': images,
     });
     final body = res.data as Map;
     if (body['success'] != true) {
@@ -128,6 +130,7 @@ class CatalogRepository {
     String? condition,
     String? description,
     bool? isActive,
+    List<String>? images,
   }) async {
     final payload = <String, dynamic>{
       if (categoryId != null) 'categoryId': categoryId,
@@ -139,6 +142,7 @@ class CatalogRepository {
       if (condition != null) 'condition': condition,
       if (description != null) 'description': description,
       if (isActive != null) 'isActive': isActive,
+      if (images != null) 'images': images,
     };
     if (payload.isEmpty) return;
     final res = await _api.dio.patch('/api/products/$id', data: payload);
@@ -192,6 +196,7 @@ class CatalogRepository {
     required String condition,
     required bool requiresOperator,
     String? description,
+    List<String>? images,
   }) async {
     final res = await _api.dio.post('/api/rental-items', data: {
       'categoryId': categoryId,
@@ -203,6 +208,7 @@ class CatalogRepository {
       'requiresOperator': requiresOperator,
       if (description != null && description.isNotEmpty)
         'description': description,
+      if (images != null && images.isNotEmpty) 'images': images,
     });
     final body = res.data as Map;
     if (body['success'] != true) {
@@ -224,6 +230,7 @@ class CatalogRepository {
     bool? requiresOperator,
     String? description,
     bool? isActive,
+    List<String>? images,
   }) async {
     final payload = <String, dynamic>{
       if (categoryId != null) 'categoryId': categoryId,
@@ -235,6 +242,7 @@ class CatalogRepository {
       if (requiresOperator != null) 'requiresOperator': requiresOperator,
       if (description != null) 'description': description,
       if (isActive != null) 'isActive': isActive,
+      if (images != null) 'images': images,
     };
     if (payload.isEmpty) return;
     final res = await _api.dio.patch('/api/rental-items/$id', data: payload);

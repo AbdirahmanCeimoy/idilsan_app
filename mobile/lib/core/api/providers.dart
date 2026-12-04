@@ -16,6 +16,7 @@ import '../../features/reviews/data/review_model.dart';
 import '../../features/reviews/data/review_repository.dart';
 import '../../features/shops/data/shop_model.dart';
 import '../../features/shops/data/shop_repository.dart';
+import '../../features/uploads/data/upload_repository.dart';
 import 'api_client.dart';
 import 'auth_storage.dart';
 
@@ -66,6 +67,10 @@ final shopRepoProvider = Provider<ShopRepository>(
 
 final reviewRepoProvider = Provider<ReviewRepository>(
   (ref) => ReviewRepository(ref.watch(apiClientProvider)),
+);
+
+final uploadRepoProvider = Provider<UploadRepository>(
+  (ref) => UploadRepository(ref.watch(apiClientProvider)),
 );
 
 // ============================================================

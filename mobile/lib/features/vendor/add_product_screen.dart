@@ -10,6 +10,7 @@ import '../../core/theme/idilsan_theme.dart';
 import '../../core/widgets/primary_gradient_button.dart';
 import '../catalog/data/category_model.dart';
 import '../catalog/data/product_model.dart';
+import '../uploads/widgets/image_picker_row.dart';
 
 /// Add OR edit a product. Pass [product] to edit; omit for create.
 class AddProductScreen extends ConsumerStatefulWidget {
@@ -30,6 +31,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
   late final TextEditingController _description;
   late String _condition;
   String? _categoryId;
+  List<String> _images = const [];
   bool _submitting = false;
   String? _error;
 
@@ -48,6 +50,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     _description = TextEditingController(text: p?.description ?? '');
     _condition = p?.condition ?? 'new';
     _categoryId = p?.categoryId;
+    _images = p?.images ?? const [];
   }
 
   @override
@@ -84,6 +87,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
           minOrder: int.parse(_minOrder.text.trim()),
           condition: _condition,
           description: _description.text.trim(),
+          images: _images,
         );
       } else {
         await repo.createProduct(
@@ -95,6 +99,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
           minOrder: int.parse(_minOrder.text.trim()),
           condition: _condition,
           description: _description.text.trim(),
+          images: _images,
         );
       }
       if (!mounted) return;
@@ -136,6 +141,11 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
         child: ListView(
           padding: const EdgeInsets.all(AppSpacing.lg),
           children: [
+            ImagePickerRow(
+              initialUrls: _images,
+              onChanged: (urls) => setState(() => _images = urls),
+            ),
+            AppSpacing.gapLg,
             _label(context, context.t('productName')),
             const SizedBox(height: 6),
             TextFormField(
